@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+dist-test/
+
+tsconfig.build.tsbuildinfo
+
+# Environment
+.env
