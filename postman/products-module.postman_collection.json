@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "NestJS Products Module (In-Memory)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Covers happy paths and edge cases for the NestJS in-memory Products module."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Products (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products"
+      }
+    },
+    {
+      "name": "2. GET Filter by Category - jeans (200)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/products?category=jeans",
+          "host": ["{{baseUrl}}"],
+          "path": ["products"],
+          "query": [{ "key": "category", "value": "jeans" }]
+        }
+      }
+    },
+    {
+      "name": "3. GET Filter by inStock=true (200)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/products?inStock=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["products"],
+          "query": [{ "key": "inStock", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "4. GET Filter by Price Range 1000-5000 (200)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/products?minPrice=1000&maxPrice=5000",
+          "host": ["{{baseUrl}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "minPrice", "value": "1000" },
+            { "key": "maxPrice", "value": "5000" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. GET Combined Filters (200)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/products?category=jackets&inStock=true&minPrice=2000&maxPrice=6000",
+          "host": ["{{baseUrl}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "category", "value": "jackets" },
+            { "key": "inStock", "value": "true" },
+            { "key": "minPrice", "value": "2000" },
+            { "key": "maxPrice", "value": "6000" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Edge: Filters Matching Nothing -> [] (200)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/products?category=jeans&minPrice=99999",
+          "host": ["{{baseUrl}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "category", "value": "jeans" },
+            { "key": "minPrice", "value": "99999" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. GET By Category Param - t-shirts (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/category/t-shirts"
+      }
+    },
+    {
+      "name": "8. Edge: Unknown Category -> [] (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/category/nonexistent-cat"
+      }
+    },
+    {
+      "name": "9. GET Single Product by ID=1 (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/1"
+      }
+    },
+    {
+      "name": "10. Edge: Unknown Numeric ID=999 (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/999"
+      }
+    },
+    {
+      "name": "11. Edge: Non-Numeric ID=abc (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/abc"
+      }
+    },
+    {
+      "name": "12. POST Create Valid Product (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Heavyweight Boxy Hoodie\",\n  \"description\": \"450gsm organic cotton fleece hoodie\",\n  \"price\": 3200,\n  \"category\": \"jackets\",\n  \"sizes\": [\"S\", \"M\", \"L\", \"XL\"],\n  \"colors\": [\"Charcoal\", \"Olive\"],\n  \"inStock\": true\n}"
+        },
+        "url": "{{baseUrl}}/products"
+      }
+    },
+    {
+      "name": "13. Edge: POST Missing Required Fields (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Incomplete Shirt\",\n  \"price\": 1200\n}"
+        },
+        "url": "{{baseUrl}}/products"
+      }
+    },
+    {
+      "name": "14. PATCH Partial Update Product ID=1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 1350,\n  \"inStock\": false\n}"
+        },
+        "url": "{{baseUrl}}/products/1"
+      }
+    },
+    {
+      "name": "15. DELETE Product ID=2 (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/products/2"
+      }
+    },
+    {
+      "name": "16. Verify Deleted Product ID=2 is Gone (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/2"
+      }
+    }
+  ]
+}
